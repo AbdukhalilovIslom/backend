@@ -41,9 +41,9 @@ npm run start:dev
 
 The command waits for PostgreSQL to become healthy before starting Nest. The
 backend defaults to the local database settings in `.env.example`. Copy that
-file to `.env` if you need to change them. In development, TypeORM creates
-the `experiences` table and inserts the portfolio's initial experience rows
-when the table is empty. Existing rows are preserved on later starts.
+file to `.env` if you need to change them. In development, portfolio data,
+including work experience, is stored in the `portfolio_content` table. On
+upgrade, existing experience rows are copied into the portfolio data once.
 
 ## Compile and run the project
 
