@@ -10,6 +10,11 @@ services:
       - '${DB_PORT:-5432}:5432'
     volumes:
       - portfolio-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME:-portfolio} -d ${DB_DATABASE:-portfolio}']
+      interval: 2s
+      timeout: 3s
+      retries: 15
 
 volumes:
   portfolio-postgres-data:
