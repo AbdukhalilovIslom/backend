@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-portfolio}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-portfolio_dev}
+      POSTGRES_DB: ${DB_DATABASE:-portfolio}
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    volumes:
+      - portfolio-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  portfolio-postgres-data:
